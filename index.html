@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>तुम्हारा नाम | Web Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.3s; }
+    .container { max-width: 900px; margin: auto; padding: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    button { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .hero { padding: 50px 0; text-align: center; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 20px; }
+    .section-title { margin: 40px 0 20px; font-size: 1.5rem; border-bottom: 2px solid var(--accent); display: inline-block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: var(--card); padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+    .tag { display: inline-block; background: rgba(37,99,235,0.1); color: var(--accent); padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; margin-right: 5px; }
+    form { display: flex; flex-direction: column; gap: 12px; max-width: 500px; }
+    input, textarea { padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; background: var(--card); color: var(--text); }
+    footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- नेविगेशन -->
+    <header>
+      <h2>&lt;DevPortfolio /&gt;</h2>
+      <button id="themeToggle">🌙 Dark Mode</button>
+    </header>
+
+    <!-- परिचय (Hero Section) -->
+    <section class="hero">
+      <h1>नमस्ते, मैं आदित्य Z हूँ 👋</h1>
+      <p>मैं एक Freelance Web Developer हूँ जो तेज़, सुंदर और Responsive वेबसाइट्स (HTML, CSS, JavaScript) बनाता है।</p>
+      <a href="#contact"><button>मुझसे संपर्क करें (Hire Me)</button></a>
+    </section>
+
+    <!-- प्रोजेक्ट्स (JavaScript से लोड होंगे) -->
+    <h2 class="section-title">मेरे प्रोजेक्ट्स (Projects)</h2>
+    <div class="grid" id="projectList"></div>
+
+    <!-- संपर्क फॉर्म (Contact Form) -->
+    <h2 class="section-title" id="contact">संपर्क करें (Contact)</h2>
+    <form id="contactForm">
+      <input type="text" id="clientName" placeholder="आपका नाम" required>
+      <input type="email" id="clientEmail" placeholder="आपका ईमेल" required>
+      <textarea id="clientMsg" rows="4" placeholder="अपने प्रोजेक्ट के बारे में बताएं..." required></textarea>
+      <button type="submit">संदेश भेजें</button>
+    </form>
+    <p id="formStatus" style="margin-top:10px; font-weight:600;"></p>
+
+    <footer>© 2026 [तुम्हारा नाम] • Built with HTML & JavaScript</footer>
+  </div>
+
+  <script>
+    // 1. अपने प्रोजेक्ट्स की लिस्ट यहाँ बदलें
+    const projects = [
+      {
+        title: "E-Commerce Landing Page",
+        desc: "एक लोकल बिज़नेस के लिए तेज़ और मोबाइल-फ्रेंडली शॉपिंग वेबसाइट।",
+        tech: ["HTML", "CSS", "JavaScript"],
+        link: "#"
+      },
+      {
+        title: "Task Manager Web App",
+        desc: "रोज़ के कामों को ट्रैक करने के लिए LocalStorage आधारित वेब ऐप।",
+        tech: ["JavaScript", "DOM"],
+        link: "#"
+      },
+      {
+        title: "Restaurant Menu Website",
+        desc: "QR कोड से खुलने वाला डिजिटल मेनू और टेबल बुकिंग पेज।",
+        tech: ["HTML", "JS", "Responsive"],
+        link: "#"
+      }
+    ];
+
+    // प्रोजेक्ट कार्ड्स को पेज पर दिखाना
+    const projectList = document.getElementById("projectList");
+    projects.forEach(p => {
+      const tags = p.tech.map(t => `<span class="tag">${t}</span>`).join("");
+      projectList.innerHTML += `
+        <div class="card">
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div style="margin-bottom:12px;">${tags}</div>
+          <a href="${p.link}" style="color:var(--accent); font-weight:600; text-decoration:none;">Live Demo →</a>
+        </div>
+      `;
+    });
+
+    // 2. Dark / Light Mode टॉगल
+    const toggleBtn = document.getElementById("themeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+
+    // 3. Contact Form हैंडलर (WhatsApp या Email पर रीडायरेक्ट के लिए तैयार)
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value;
+      document.getElementById("formStatus").textContent = `धन्यवाद ${name}! आपका संदेश मिल गया है। मैं जल्द ही संपर्क करूँगा।`;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
